@@ -5,20 +5,20 @@ android {
     namespace = "com.github.girator.rebooter"
     defaultConfig {
         applicationId 'com.github.girator.rebooter'
-        versionName "1.4.1"
+        versionName '1.5.0'
     }
     flavorDimensions "version"
     productFlavors { 
         legacy {
 	        dimension "version"
-            versionCode 1410
+            versionCode 1500
             compileSdkVersion 33
             minSdkVersion 24
             targetSdkVersion 33
         }
         android14 {
             dimension "version"
-            versionCode 1411
+            versionCode 1501
             compileSdkVersion 36
             minSdkVersion 34
             targetSdkVersion 36
@@ -40,8 +40,8 @@ android {
         includeInBundle false
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
     }
 }
 dependencies {
