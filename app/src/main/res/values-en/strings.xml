@@ -14,8 +14,8 @@
     <!-- settings group -->
     <string name="tittle_cat_general">General settings</string>
     <!-- user activity -->
-    <string name="tittle_switch_activity">User activity trigger</string>
-    <string name="summ_switch_activity_on">[Enabled] Reboot if screen was not unlocked for set period of time</string>
+    <string name="tittle_switch_activity">Owner confirmed trigger</string>
+    <string name="summ_switch_activity_on">[Enabled] Reboot if no successful screenlock performed for set period of time</string>
     <string name="summ_switch_activity_off">[Disabled] Reboot in set periods of time if other not defined by schedule</string>
     <!-- reboot period -->
     <string name="tittle_edit_period">Reboot period</string>
@@ -96,5 +96,8 @@
     <string name="tittle_edit_period_more_dialog">Need more then 24 hours?</string>
     <string name="desc_alert_no">no</string>
     <string name="desc_alert_yes">yes</string>
+    <string name="tittle_switch_ignore_active">No reboot if user is active</string>
+    <string name="summ_switch_ignore_active_on">[Enabled] Reboot only is screen is off, detection is unreliable, test before use</string>
+    <string name="summ_switch_ignore_active_off">[Disabled] Reboot even if screen is kept on and unlocked. Keep this disabled unless you have very good reason</string>
 
 </resources>

@@ -188,6 +188,8 @@ public class SettingsActivity extends AppCompatActivity {
                 editor.putBoolean("first_launch_permission_check", true);
                 editor.apply();
             }
+//  v1.5 new: do not reboot if user active
+            SwitchPreference switch_ignore_active = screen.findPreference("switch_ignore_active");
 
 // enable/disable preferences based on loaded switch states
             if(switch_schedule.isChecked()) {
@@ -632,6 +634,15 @@ public class SettingsActivity extends AppCompatActivity {
                         }
                     }
                     return summ;
+                }
+            });
+    //  v1.5 new: do not reboot if user active
+            switch_ignore_active.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
+                @Override
+                public boolean onPreferenceChange(@NonNull Preference preference, Object newValue) {
+                    //stop service
+                    stop_main_switch(switch_main);
+                    return true;
                 }
             });
         }

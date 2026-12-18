@@ -14,8 +14,8 @@
     <!-- settings group -->
     <string name="tittle_cat_general">Загальні налаштування</string>
     <!-- user activity -->
-    <string name="tittle_switch_activity">Тригер активності користувача</string>
-    <string name="summ_switch_activity_on">[Увімкнено] Перезавантажити якщо екран не розблоковувався протягом вказаного періоду</string>
+    <string name="tittle_switch_activity">Тригер підтвердження власника</string>
+    <string name="summ_switch_activity_on">[Увімкнено] Перезавантажити якщо не було успішного розблокування протягом вказаного періоду</string>
     <string name="summ_switch_activity_off">[Вимкнено] Перезавантажувати через вказаний період, якщо інше не задано розкладом</string>
     <!-- reboot period -->
     <string name="tittle_edit_period">Період</string>
@@ -96,4 +96,7 @@
     <string name="tittle_edit_period_more_dialog">Птрібно більше ніж 24 годни?</string>
     <string name="desc_alert_no">ні</string>
     <string name="desc_alert_yes">так</string>
+    <string name="tittle_switch_ignore_active">Не перезавантажувати якщо користувач активний</string>
+    <string name="summ_switch_ignore_active_on">[Увімкнено] Перезавантажувати лише коли екран вимкнений, працює ненадійно, тестуйте</string>
+    <string name="summ_switch_ignore_active_off">[Вимкнено] Перезавантажувати навіть якщо екран увімкнено і розблоковано. Не активуйте без крайньої потреби</string>
 </resources>

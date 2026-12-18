@@ -58,6 +58,7 @@ public class RebooterService extends Service {
     public String edit_reboot_command;
     public String edit_tts;
     public String edit_noice;
+    public Boolean switch_ignore_active;
 
     // runtime
     public UnlockReciever unlock_reciever;
@@ -179,23 +180,26 @@ public class RebooterService extends Service {
         }else{
     // alert user and reboot now
             if (now_millis >= period_end_millis){
-                if(edit_noice.length() > 0) {
-                    Log.w("rebooter_log","main service: atempting sound");
-                    Uri uri = Uri.parse(edit_noice);
-                    if(uri != null){
-                        RingtoneManager.getRingtone(getApplicationContext(), uri).play();
+        //  v1.5 new: check if user active: run if function disabled or screen off
+                if((!switch_ignore_active) || (!screen_unlocked)){
+                    if (edit_noice.length() > 0) {
+                        Log.w("rebooter_log", "main service: atempting sound");
+                        Uri uri = Uri.parse(edit_noice);
+                        if (uri != null) {
+                            RingtoneManager.getRingtone(getApplicationContext(), uri).play();
+                        }
                     }
-                }
-                if((edit_tts.length() > 0) && (TTS != null) && (tts_ok)){
-                    Log.w("rebooter_log","main service: atempting tts");
-                    TTS.setLanguage(Locale.getDefault());
-                    TTS.speak(edit_tts,TextToSpeech.QUEUE_FLUSH,null, null);
-                    while(TTS.isSpeaking()){
-                        // pause to finish speaking
+                    if ((edit_tts.length() > 0) && (TTS != null) && (tts_ok)) {
+                        Log.w("rebooter_log", "main service: atempting tts");
+                        TTS.setLanguage(Locale.getDefault());
+                        TTS.speak(edit_tts, TextToSpeech.QUEUE_FLUSH, null, null);
+                        while (TTS.isSpeaking()) {
+                            // pause to finish speaking
+                        }
                     }
+                // reboot now
+                    do_reboot();
                 }
-        // reboot now
-                do_reboot();
 // region ///This section is in case reboot command does not perform actual reboot/shutdown
         // same as in part of StartCommand routine
             // load preferences
@@ -342,6 +346,7 @@ public class RebooterService extends Service {
         edit_reboot_command = preferences.getString("edit_reboot_command", res.getString(R.string.inline_command_1));
         edit_tts = preferences.getString("edit_tts", "");
         edit_noice = preferences.getString("edit_noice", "");
+        switch_ignore_active = preferences.getBoolean("switch_ignore_active", false);
     }
 
     public void calculate_runtime(){
