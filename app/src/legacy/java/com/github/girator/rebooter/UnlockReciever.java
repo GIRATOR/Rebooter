@@ -41,6 +41,11 @@ public class UnlockReciever extends BroadcastReceiver {
             case "android.intent.action.SCREEN_OFF":
                 Log.w("rebooter_log","unlock reciever: SCREEN_OFF");
                 my_service.screen_unlocked = false;
+            //  v1.5 new: do not reboot if user active
+                if(my_service.switch_ignore_active){
+                    Log.w("rebooter_log","unlock reciever: runing as lock anyway because switch_ignore_active option enabled");
+                    run_unlocked(context);
+                }
                 break;
         }
     }

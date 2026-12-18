@@ -4,7 +4,7 @@ because rebooting puts device into BFU (before first unlock) mode.
 Advanced users would be able to run any executable/script instead of reboot.
 
 Features
-* Reboot when screen was not unlocked for set period of time.
+* Reboot if no successful screenlock performed for set period of time.
 * Reboot over fixed period or at scheduled time and days of week.
 * Reboot when host USB connection detected.
 * Customisable command line to fit different setups.

@@ -130,5 +130,13 @@
             android:dialogTitle="@string/tittle_edit_interval_dialog"
             android:icon="@drawable/ic_interval"
             />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:icon="@drawable/ic_activity"
+            android:key="switch_ignore_active"
+            android:title="@string/tittle_switch_ignore_active"
+            app:iconSpaceReserved="false"
+            app:summaryOff="@string/summ_switch_ignore_active_off"
+            app:summaryOn="@string/summ_switch_ignore_active_on" />
     </PreferenceCategory>
 </PreferenceScreen>
