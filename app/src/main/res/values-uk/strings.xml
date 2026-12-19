@@ -99,4 +99,6 @@
     <string name="tittle_switch_ignore_active">Ігнорувати час якщо користувач активний</string>
     <string name="summ_switch_ignore_active_on">[Увімкнено] Перезавантаження по часу працює лише якщо екран вимкнений, працює ненадійно, тестуйте</string>
     <string name="summ_switch_ignore_active_off">[Вимкнено] Перезавантаження по часу працює навіть якщо екран увімкнено і розблоковано. Не вмикайте без крайньої потреби</string>
+    <string name="desc_lang_change_cfg_err">Після зміни мови потрібно налаштувати заново. Вибачте.</string>
+    <string name="tittle_channel_err">Помилка</string>
 </resources>

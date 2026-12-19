@@ -99,5 +99,7 @@
     <string name="tittle_switch_ignore_active">Ignore time if user is active</string>
     <string name="summ_switch_ignore_active_on">[Enabled] Time-based reboots work only if screen is off, detection is unreliable, test before use</string>
     <string name="summ_switch_ignore_active_off">[Disabled] Time-based reboots work even if screen is kept on and unlocked. Keep this disabled unless you have very good reason</string>
+    <string name="desc_lang_change_cfg_err">Please reconfigure settings after language change. Sorry.</string>
+    <string name="tittle_channel_err">Error</string>
 
 </resources>

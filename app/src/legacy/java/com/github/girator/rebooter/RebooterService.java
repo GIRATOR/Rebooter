@@ -40,6 +40,8 @@ import java.io.DataOutputStream;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
@@ -357,12 +359,38 @@ public class RebooterService extends Service {
 // load from settings
         res = getApplicationContext().getResources();
         preferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        switch_main = preferences.getBoolean("switch_main", true);
+    //check for changed language, same in activity
+        String config_lang = preferences.getString("config_lang", "");
+        if(config_lang.equals("")){
+            SharedPreferences.Editor editor = preferences.edit();
+            editor.putString("config_lang", Locale.getDefault().getDisplayLanguage(Locale.ENGLISH));
+            editor.commit();
+            Log.w("rebooter_log","main service: first language: " + Locale.getDefault().getDisplayLanguage(Locale.ENGLISH));
+        }else{
+            if(!config_lang.equals(Locale.getDefault().getDisplayLanguage(Locale.ENGLISH))){
+                SharedPreferences.Editor editor = preferences.edit();
+                editor.clear();
+                editor.putString("config_lang", Locale.getDefault().getDisplayLanguage(Locale.ENGLISH));
+                editor.commit();
+                Log.w("rebooter_log","main service: cleared settings, new language: " + Locale.getDefault().getDisplayLanguage(Locale.ENGLISH));
+            // notification
+                NotificationCompat.Builder builder = new NotificationCompat.Builder(getApplicationContext(), "com.github.girator.rebooter.error");
+                builder.setSmallIcon(R.drawable.ic_method);
+                builder.setContentTitle(res.getString(R.string.summ_switch_main_error));
+                builder.setContentText(res.getString(R.string.desc_lang_change_cfg_err));
+                try{
+                    NotificationManagerCompat.from(getApplicationContext()).notify(1, builder.build());
+                }catch(Exception e){
+                    Log.w("rebooter_log","main service: notification exception: " + e.getMessage().toString());
+                }
+            }
+        }
+        switch_main = preferences.getBoolean("switch_main", false);
         switch_activity = preferences.getBoolean("switch_activity", true);
-        edit_period = preferences.getString("edit_period", "null").split(":");
+        edit_period = preferences.getString("edit_period", res.getString(R.string.period_default)).split(":");
         switch_schedule = preferences.getBoolean("switch_schedule", true);
-        edit_time = preferences.getString("edit_time", "null").split(":");
-        edit_day = preferences.getStringSet("edit_day", null);
+        edit_time = preferences.getString("edit_time", res.getString(R.string.schedule_time_default)).split(":");
+        edit_day = preferences.getStringSet("edit_day", new HashSet<>(List.of(res.getStringArray(R.array.weekday_names))));
         edit_interval = preferences.getString("edit_interval", "15");
         usb_mode = preferences.getString("mode_usb", res.getString(R.string.summ_switch_off));
         reboot_method = preferences.getString("reboot_method", res.getString(R.string.opt_reboot_method_inline));
@@ -404,8 +432,8 @@ public class RebooterService extends Service {
         Log.w("rebooter_log","main service: calculate_closest_scheduled");
 // get settings
         CharSequence[] values = res.getStringArray(R.array.weekday_names);
-        Set<String> selected = preferences.getStringSet("edit_day", null);
-        String[] time = preferences.getString("edit_time", "null").split(":");
+        Set<String> selected = preferences.getStringSet("edit_day", new HashSet<>(List.of(res.getStringArray(R.array.weekday_names))));
+        String[] time = preferences.getString("edit_time", res.getString(R.string.schedule_time_default)).split(":");
         Integer HH = Integer.parseInt(time[0]);
         Integer MM = Integer.parseInt(time[1]);
 // set scheduled time today

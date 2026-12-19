@@ -52,6 +52,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
@@ -127,6 +129,10 @@ public class SettingsActivity extends AppCompatActivity {
         if (manager.getNotificationChannel("com.github.girator.rebooter.info") == null) {
             NotificationChannel info_channel = new NotificationChannel("com.github.girator.rebooter.info", res.getString(R.string.tittle_channel_info), NotificationManager.IMPORTANCE_MIN);
             manager.createNotificationChannel(info_channel);
+        }
+        if (manager.getNotificationChannel("com.github.girator.rebooter.error") == null) {
+            NotificationChannel err_channel = new NotificationChannel("com.github.girator.rebooter.error", res.getString(R.string.tittle_channel_err), NotificationManager.IMPORTANCE_HIGH);
+            manager.createNotificationChannel(err_channel);
         }
     }
 
@@ -779,6 +785,40 @@ public class SettingsActivity extends AppCompatActivity {
             }
         }
 
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        //check for changed language, same in activity
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+        String config_lang = preferences.getString("config_lang", "");
+        if(config_lang.equals("")){
+            SharedPreferences.Editor editor = preferences.edit();
+            editor.putString("config_lang", Locale.getDefault().getDisplayLanguage(Locale.ENGLISH));
+            editor.commit();
+            Log.w("rebooter_log","settings activity onResume: first language: " + Locale.getDefault().getDisplayLanguage(Locale.ENGLISH));
+        }else{
+            if(!config_lang.equals(Locale.getDefault().getDisplayLanguage(Locale.ENGLISH))){
+                SharedPreferences.Editor editor = preferences.edit();
+                editor.clear();
+                editor.putString("config_lang", Locale.getDefault().getDisplayLanguage(Locale.ENGLISH));
+                editor.commit();
+                Log.w("rebooter_log","settings activity onResume: cleared settings, new language: " + Locale.getDefault().getDisplayLanguage(Locale.ENGLISH));
+            // notification
+                Resources res = getResources();
+                NotificationCompat.Builder builder = new NotificationCompat.Builder(getApplicationContext(), "com.github.girator.rebooter.error");
+                builder.setSmallIcon(R.drawable.ic_method);
+                builder.setContentTitle(res.getString(R.string.summ_switch_main_error));
+                builder.setContentText(res.getString(R.string.desc_lang_change_cfg_err));
+                try{
+                    NotificationManagerCompat.from(getApplicationContext()).notify(1, builder.build());
+                }catch(Exception e){
+                    Log.w("rebooter_log","settings activity onResume: notification exception: " + e.getMessage().toString());
+                }
+                finish();
+            }
+        }
     }
 
 }
